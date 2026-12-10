@@ -1,0 +1,42 @@
+name: Build 汽水金手指 (Theos Tweak)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Theos
+        uses: Randomblock1/theos-action@v1
+
+      # 正式版（无日志），有根 iphoneos-arm
+      - name: Build rootful
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          make clean
+          SM_OFFICIAL=1 make package
+
+      # 正式版（无日志），无根 iphoneos-arm64
+      - name: Build rootless
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          make clean
+          SM_OFFICIAL=1 THEOS_PACKAGE_SCHEME=rootless make package
+
+      - name: Collect packages
+        run: |
+          mkdir -p artifacts
+          cp packages/*.deb artifacts/ 2>/dev/null || true
+          ls -l artifacts/
+
+      - name: Upload .deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: SodaMusicGoldenFinger-deb
+          path: artifacts/*.deb
+          if-no-files-found: error
