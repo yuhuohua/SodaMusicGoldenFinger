@@ -1,8 +1,8 @@
 Package: com.huohua.sodamusic
 Name: 汽水金手指
-Version: 0.0.1
+Version: 1.0.0
 Architecture: iphoneos-arm
-Description: 汽水音乐注入插件（开发中）
+Description: 汽水音乐自动领畅听：悬浮球开关；自动识别「免」字入口，进入畅听弹窗后循环点「第N天畅听」，直到点满30天。
 Maintainer: huohua
 Author: huohua
 Section: Tweaks
