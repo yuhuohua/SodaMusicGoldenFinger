@@ -1,0 +1,28 @@
+name: Build Theos Tweak
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Theos
+        uses: Randomblock1/theos-action@v1
+      - name: Build .deb (rootful + rootless)
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          make clean || true
+          make package
+          mkdir -p dist
+          cp packages/*.deb dist/ 2>/dev/null || true
+          make clean || true
+          make package THEOS_PACKAGE_SCHEME=rootless
+          cp packages/*.deb dist/ 2>/dev/null || true
+      - name: Upload .deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: SodaMusicTweak-deb
+          path: dist/*.deb
+          if-no-files-found: error

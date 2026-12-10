@@ -1,0 +1,9 @@
+Package: com.huohua.sodamusic
+Name: 汽水音乐插件
+Version: 0.0.1
+Architecture: iphoneos-arm
+Description: 汽水音乐注入插件（开发中）
+Maintainer: huohua
+Author: huohua
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.7100)
