@@ -9,7 +9,10 @@ TWEAK_NAME := SodaMusicTweak
 SodaMusicTweak_FILES := Tweak.xm SMFloatingBall.m SMAutoTask.m SMScreenHelper.m SMTouchSimulator.m SMRuntimeState.m SMLog.m
 SodaMusicTweak_FRAMEWORKS := UIKit Foundation CoreGraphics Vision
 SodaMusicTweak_CFLAGS := -fobjc-arc -Wno-unused-parameter -Wno-unguarded-availability -Wno-deprecated-declarations -Wno-unused-function -I.
+# Linux 上 GNU ld 不认 Mach-O，必须切到 lld；macOS（GitHub Actions）用系统默认 ld64
+ifeq ($(shell uname -s),Linux)
 SodaMusicTweak_LDFLAGS := -fuse-ld=lld
+endif
 
 # 正式版：-DSM_OFFICIAL_BUILD=1 → 不写日志
 ifeq ($(SM_OFFICIAL),1)
