@@ -61,7 +61,8 @@ extern NSString * const SMTaskStatusNotification;
     }
     UIWindow *w = [self hostWindow];
     if (!w) {
-        if (attempt < 10) {
+        // 巨魔注入时机可能比越狱更早，重试到 30 秒，保证一定能挂上
+        if (attempt < 30) {
             __weak SMFloatingBall *weakSelf = self;
             dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.0 * NSEC_PER_SEC)),
                            dispatch_get_main_queue(), ^{

@@ -16,6 +16,11 @@ ifeq ($(SM_OFFICIAL),1)
 SodaMusicTweak_CFLAGS += -DSM_OFFICIAL_BUILD=1
 endif
 
+# 巨魔版（TrollStore / TrollFools 注入）：把 install_name 改成 App 内 Frameworks 路径
+ifeq ($(SM_TROLL),1)
+SodaMusicTweak_LDFLAGS += -Wl,-install_name,@executable_path/Frameworks/SodaMusicTweak.dylib
+endif
+
 include $(THEOS_MAKE_PATH)/tweak.mk
 
 after-install::
