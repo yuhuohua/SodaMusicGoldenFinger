@@ -1,6 +1,6 @@
 #import <UIKit/UIKit.h>
 
-// 汽水音乐注入插件 —— 骨架入口
+// 汽水金手指 —— 汽水音乐注入插件
 // 目标进程：com.soda.music（汽水音乐 iOS）
 // 后续在这里加 hook / 功能。
 
